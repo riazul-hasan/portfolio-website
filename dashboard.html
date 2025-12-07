@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Riazul Hasan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(120deg, #00c9ff, #92fe9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #00c9ff, #92fe9d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .logout-btn {
+            padding: 10px 25px;
+            background: linear-gradient(120deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .profile-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(0, 201, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Typewriter Animation Styles */
+        .typewriter-container {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .typewriter-container h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(120deg, #00c9ff, #92fe9d, #ff7e5f, #feb47b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 5s ease infinite;
+            display: inline-block;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-text {
+            font-size: 1.8rem;
+            font-weight: 500;
+            height: 60px;
+            overflow: hidden;
+            position: relative;
+            color: #92fe9d;
+        }
+        
+        .animated-text div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            line-height: 60px;
+            text-align: left;
+            opacity: 0;
+            animation: textSlide 9s infinite;
+        }
+        
+        .animated-text div:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .animated-text div:nth-child(2) {
+            animation-delay: 3s;
+        }
+        
+        .animated-text div:nth-child(3) {
+            animation-delay: 6s;
+        }
+        
+        @keyframes textSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            40% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+        
+        /* Blinking cursor */
+        .animated-text::after {
+            content: '|';
+            position: absolute;
+            right: -15px;
+            animation: blink 1s infinite;
+            color: #00c9ff;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .info-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-item i {
+            color: #00c9ff;
+            font-size: 1.3rem;
+            width: 25px;
+        }
+        
+        /* Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 201, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #00c9ff;
+        }
+        
+        .about-content {
+            line-height: 1.7;
+            color: #ddd;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Education Timeline */
+        .education-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, #00c9ff, #92fe9d);
+        }
+        
+        .education-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -13px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #00c9ff;
+            border: 3px solid #0f0c29;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 201, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 201, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 201, 255, 0); }
+        }
+        
+        .education-item h4 {
+            color: #92fe9d;
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        /* Interests Grid */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .interest-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+        
+        .interest-card:nth-child(1) { animation-delay: 0.2s; }
+        .interest-card:nth-child(2) { animation-delay: 0.4s; }
+        .interest-card:nth-child(3) { animation-delay: 0.6s; }
+        .interest-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        .interest-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00c9ff;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .interest-card i {
+            font-size: 2.5rem;
+            color: #00c9ff;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .interest-card:hover i {
+            transform: rotate(15deg) scale(1.2);
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, #00c9ff, #92fe9d);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+        
+        .social-links a i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-8px) rotate(360deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: 1.5rem;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid #00c9ff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .user-info {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            
+            .profile-image img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .typewriter-container {
+                text-align: center;
+            }
+            
+            .typewriter-container h1 {
+                font-size: 2.2rem;
+            }
+            
+            .animated-text {
+                font-size: 1.4rem;
+                height: 50px;
+            }
+            
+            .animated-text div {
+                line-height: 50px;
+                text-align: center;
+            }
+            
+            .personal-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .typewriter-container h1 {
+                font-size: 1.8rem;
+            }
+            
+            .animated-text {
+                font-size: 1.2rem;
+                height: 45px;
+            }
+            
+            .animated-text div {
+                line-height: 45px;
+            }
+            
+            .section {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <span>Loading Dashboard...</span>
+    </div>
+
+    <!-- Main Content (Initially Hidden) -->
+    <div id="dashboardContent" style="display: none;">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">Riazul Hasan</div>
+            
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#interests">Interests</a>
+            </div>
+            
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <span id="userEmail">user@example.com</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="hero-section">
+                <div class="profile-image">
+                    <a href="https://ibb.co.com/nq7CgT5J" target="_blank">
+                        <img src="https://i.ibb.co.com/5XrFMdfH/IMG-20250908-001406.jpg" alt="Riazul Hasan">
+                    </a>
+                </div>
+                
+                <div class="profile-info">
+                    <!-- Animated Name and Text -->
+                    <div class="typewriter-container">
+                        <h1>Riazul Hasan</h1>
+                        <div class="animated-text">
+                            <div>I am a Student</div>
+                            <div>I Learning Cyber Security</div>
+                            <div>Tech Enthusiast</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Info -->
+                    <div class="personal-info">
+                        <div class="info-item">
+                            <i class="fas fa-birthday-cake"></i>
+                            <div>
+                                <strong>Date of Birth: 19 June, 2005</strong>
+                                <p></p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <strong>Religion: Islam</strong>
+                                <p></p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Education: Diploma in CST (Running)</strong>
+                                <p></p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Location: Bangladesh</strong>
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/riazul.hasan.982589" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://github.com/riazul-hasan" target="_blank" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.credly.com/users/riazul-hasan" target="_blank" title="Credly">
+                            <i class="fas fa-award"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> About Me
+                </h2>
+                <div class="about-content">
+                    <p>Hello! I'm Riazul Hasan, a passionate technology enthusiast currently pursuing a Diploma in Computer Technology. I have a deep fascination with the ever-evolving world of technology and its potential to transform lives and societies.</p>
+                    
+                    <p>My journey in the tech world began at a young age, driven by curiosity about how things work in the digital realm. Over time, this curiosity has developed into a serious interest in cybersecurity, a field I believe is crucial in our increasingly connected world.</p>
+                    
+                    <p>I am particularly drawn to cybersecurity because it combines technical skills with strategic thinking. I enjoy learning about network security, ethical hacking, and digital forensics. The challenge of protecting systems and data from threats excites me, and I'm committed to developing the skills needed to become a cybersecurity professional.</p>
+                    
+                    <p>Beyond cybersecurity, I keep myself updated with the latest technological advancements, from artificial intelligence and machine learning to blockchain and IoT. I believe that continuous learning is essential in the tech field, and I'm always eager to explore new technologies and concepts.</p>
+                    
+                    <p>As a student, I'm constantly working on improving my skills through online courses, hands-on projects, and self-study. My goal is to contribute to making the digital world a safer place for everyone while pursuing innovation in technology.</p>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </h2>
+                <div class="education-timeline">
+                    <div class="education-item">
+                        <h4>Diploma in Computer Technology</h4>
+                        <p>Model Institute of Science & Technology</p>
+                        <p><strong>2023 - Present (Running)</strong></p>
+                        <p>Currently pursuing a diploma with focus on computer hardware, software, networking, and programming fundamentals. Learning subjects like Computer Fundamentals, Programming, Digital Electronics, Data Structure, and Web Development.</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Secondary School Certificate (SSC)</h4>
+                        <p>Science Group</p>
+                        <p><strong>2020 - 2021</strong></p>
+                        <p>Completed secondary education with science background, focusing on physics, chemistry, and higher mathematics. Developed strong analytical and problem-solving skills during this period.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interests Section -->
+            <section id="interests" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i> My Interests & Goals
+                </h2>
+                <div class="interests-grid">
+                    <div class="interest-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Cybersecurity</h4>
+                        <p>Passionate about network security, ethical hacking, and protecting digital assets. Planning to pursue higher studies and certifications in cybersecurity like CEH, CompTIA Security+.</p>
+                    </div>
+                    
+                    <div class="interest-card">
+                        <i class="fas fa-code"></i>
+                        <h4>Programming</h4>
+                        <p>Enjoy learning programming languages like Python, Go, Bash, and Python scripting. Interested in software development, automation, and problem-solving through code.</p>
+                    </div>
+                    
+                    <div class="interest-card">
+                        <i class="fas fa-network-wired"></i>
+                        <h4>Networking</h4>
+                        <p>Fascinated by computer networks, protocols, and infrastructure. Learning about network design, implementation, security measures, and cloud networking.</p>
+                    </div>
+                    
+                    <div class="interest-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h4>Continuous Learning</h4>
+                        <p>Committed to lifelong learning in technology and cybersecurity. Regularly follow tech blogs, online courses, and cybersecurity news to stay updated.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Firebase Script -->
+    <script type="module">
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCVaTI3OXU_zjgXD4EQfwlM0JAs-XAaJGk",
+            authDomain: "loging-page-528fe.firebaseapp.com",
+            projectId: "loging-page-528fe",
+            storageBucket: "loging-page-528fe.appspot.app",
+            messagingSenderId: "531763462200",
+            appId: "1:531763462200:web:93cc25cf4158c9f35b66cd"
+        };
+
+        // Initialize Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+        import { 
+            getAuth, 
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // DOM Elements
+        const loading = document.getElementById('loading');
+        const dashboardContent = document.getElementById('dashboardContent');
+        const userEmail = document.getElementById('userEmail');
+        const userAvatar = document.getElementById('userAvatar');
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                console.log("User logged in:", user.email);
+                
+                // Update user info
+                userEmail.textContent = user.email;
+                userAvatar.textContent = user.email.charAt(0).toUpperCase();
+                
+                // Show dashboard content
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    dashboardContent.style.display = 'block';
+                    
+                    // Add animation on load
+                    document.querySelectorAll('.section, .hero-section').forEach(section => {
+                        section.style.opacity = '0';
+                        section.style.transform = 'translateY(20px)';
+                        section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        
+                        setTimeout(() => {
+                            section.style.opacity = '1';
+                            section.style.transform = 'translateY(0)';
+                        }, 200);
+                    });
+                }, 500);
+                
+            } else {
+                // User is not logged in, redirect to login page
+                console.log("User not logged in, redirecting...");
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Logout function
+        window.logout = async function() {
+            try {
+                loading.style.display = 'flex';
+                dashboardContent.style.display = 'none';
+                
+                await signOut(auth);
+                // Redirect will happen automatically via onAuthStateChanged
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Logout failed. Please try again.");
+            }
+        };
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('.section, .interest-card, .education-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
